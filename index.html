@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>please.why</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      color: black;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 50px;
+      padding: 20px;
+      width: 100%;
+      opacity: 0; /* hidden until button clicked */
+      transition: opacity 0.5s;
+    }
+
+    .dvd-logo {
+      width: 300px;
+      height: auto;
+      animation: twitch 0.2s infinite alternate;
+    }
+
+    @keyframes twitch {
+      0% { transform: translate(0px, 0px) rotate(0deg); }
+      25% { transform: translate(2px, -2px) rotate(-1deg); }
+      50% { transform: translate(-2px, 2px) rotate(1deg); }
+      75% { transform: translate(1px, -1px) rotate(0.5deg); }
+      100% { transform: translate(-1px, 1px) rotate(-0.5deg); }
+    }
+
+    .text-box {
+      max-width: 600px;
+      text-align: center;
+      font-size: 2rem;
+      line-height: 1.5;
+      word-wrap: break-word;
+    }
+
+    #start-button {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 1rem 2rem;
+      font-size: 2rem;
+      cursor: pointer;
+      z-index: 10;
+      background: none;
+      border: none;
+      color: black;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="main-content">
+    <img src="logo.png" alt="DVD Logo" class="dvd-logo">
+    <div class="text-box">
+      <p>
+        Why?.<br>
+        Why do you want to see this?,<br>
+        you love to search a lot, don’t you,<br>
+        you even searched in a USB drive?<br>
+        maybe not...<br>
+        good luck with searching.
+      </p>
+    </div>
+  </div>
+
+  <button id="start-button">...</button>
+  <audio id="background-sound" src="sound.mp3" loop></audio>
+
+  <script>
+    const messages = [
+      "You just had to, didnt you?",
+      "And you're checking the console too for easter eggs.",
+      "Well here you go, this is what you wanted right?",
+      "Can't any of you take a break?",
+      "Not really all of you, just for those who have been searching a lot",
+      "...",
+      "Fine.. I'll give yet another easter egg",
+      "This website isn't real",
+      "Any of this, the text, the face, I own this website",
+      "Who am I?",
+      "I'm right in front of you."
+    ];
+
+    // Delay helper
+    function sleep(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    // Show messages one by one in console with 1.5s delay
+    async function showMessages() {
+      for (const msg of messages) {
+        console.warn(msg);
+        await sleep(4435);
+      }
+    }
+
+    const button = document.getElementById('start-button');
+    const container = document.getElementById('main-content');
+    const audio = document.getElementById('background-sound');
+
+    button.addEventListener('click', () => {
+      button.style.display = 'none';
+      container.style.opacity = 1;
+
+      audio.play().catch(e => console.warn("Audio play blocked:", e));
+      showMessages();
+    });
+  </script>
+</body>
+</html>
